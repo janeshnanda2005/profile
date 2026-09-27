@@ -3,304 +3,286 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Janeshnanda K S - AI Developer & Computer Vision Specialist</title>
+    <title>Janeshnanda K S — AI Developer & Pixel Architect</title>
+    <meta name="description" content="Portfolio of Janeshnanda K S — AI, RAG, LLM, Computer Vision developer building real-time, context-aware systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">Janeshnanda</div>
-            <ul class="nav-menu">
+
+    <!-- ========== LOADING SCREEN ========== -->
+    <div id="loading-screen" class="loading-screen" aria-label="Loading">
+        <div class="loading-inner">
+            <p class="boot-text" id="boot-text"></p>
+            <div class="loading-bar-track">
+                <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+            <p class="loading-hint">PRESS ANY KEY TO SKIP</p>
+        </div>
+    </div>
+
+    <!-- ========== PIXEL DOT-GRID + FLOATING ICONS (canvas) ========== -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- ========== HEADER / NAV ========== -->
+    <header class="site-header" id="site-header">
+        <nav class="nav-bar" aria-label="Primary navigation">
+            <a href="#" class="nav-logo" aria-label="Home">JKS<span class="logo-cursor">_</span></a>
+
+            <!-- Desktop nav links -->
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Mobile hamburger -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- Mobile menu overlay -->
+        <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
             <div class="hero-text">
-                <h1 class="hero-title">Hey, I'm Janeshnanda</h1>
-                <p class="hero-subtitle">AI, CV & Backend Enthusiast</p>
-                <p class="hero-description">Learning to build AI-driven solutions with a focus on backend systems and machine learning. Passionate about solving real-world problems through code and exploring new technologies.</p>
+                <p class="hero-label">Hey, I'm</p>
+                <h1 class="pixel-heading glitch" data-text="JANESHNANDA K S">JANESHNANDA K S</h1>
+                <p class="hero-tagline">I ship AI systems that actually work — deep learning, computer vision, RAG pipelines, and full-stack backends. End to end. No hand-holding.</p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="mailto:janeshnanda@gmail.com" class="btn btn-secondary">Get In Touch</a>
+                    <a href="#contact" class="btn-pixel btn-primary" id="hero-cta">LET'S TALK</a>
+                    <a href="https://github.com/janeshnanda2005" target="_blank" rel="noopener" class="btn-pixel btn-outline">GITHUB ↗</a>
                 </div>
-                <div class="hero-links">
-                    <a href="https://github.com/janeshnanda2005" target="_blank" class="social-link">GitHub</a>
-                    <a href="https://www.linkedin.com/in/janeshnanda-k-s/" target="_blank" class="social-link">LinkedIn</a>
-                    <a href="mailto:janeshnanda@gmail.com" class="social-link">Email</a>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">140+</span>
+                        <span class="stat-label">LeetCode</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">1267</span>
+                        <span class="stat-label">CodeChef Peak</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">₹2Cr</span>
+                        <span class="stat-label">MSME Shortlist</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <p>I'm a fresher developer focused on computer vision and systems development. I enjoy working with real-time vision systems, building scalable backends, and exploring how different technologies work together.</p>
-                <p>Currently working on projects involving computer vision, autonomous systems, and full-stack applications. Learning through hands-on experimentation with PyTorch, Flask, and various CV frameworks.</p>
-                <p>When I'm not coding, I explore system design, practice competitive programming, and work on projects that combine CV with backend systems.</p>
-            </div>
+        <!-- Floating tech icons (CSS animated) -->
+        <div class="floating-icons" aria-hidden="true">
+            <span class="float-icon fi-1">⚛</span>
+            <span class="float-icon fi-2">🐍</span>
+            <span class="float-icon fi-3">⬡</span>
+            <span class="float-icon fi-4">🤖</span>
+            <span class="float-icon fi-5">🧠</span>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section about" id="about">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Parser.AI</h3>
-                        <span class="project-badge">Active</span>
-                    </div>
-                    <p class="project-subtitle">Intelligent Job Discovery System</p>
-                    <p class="project-date">Dec 2025 – Present</p>
-                    <p class="project-description">RAG pipeline for cross-platform job aggregation with semantic matching to user skill profiles using LLM APIs and vector embeddings. Built with React and JavaScript for seamless user experience.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">LangChain</span>
-                        <span class="tech-tag">Vector Embeddings</span>
-                        <span class="tech-tag">Flask</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">JavaScript</span>
+            <h2 class="section-title scroll-reveal"><span class="title-accent">//</span> About Me</h2>
+            <div class="about-grid">
+                <div class="about-text scroll-reveal">
+                    <p>I build things that see, think, and act — real-time vision systems, autonomous drones, RAG pipelines that actually retrieve useful context. Not proof-of-concepts. Deployed products.</p>
+                    <p>Right now I'm deep in <span class="highlight">AI, RAG, LLMs, and the MCP (Model Context Protocol)</span> — engineering context-aware AI systems that respond in real time, not after a coffee break.</p>
+                    <p>Pitched an autonomous drone to the Government of India. They shortlisted it for ₹2 crore. Python, PyTorch, TensorFlow, FastAPI — whatever the stack demands, I deliver.</p>
+                    <div class="about-links">
+                        <a href="https://github.com/janeshnanda2005" target="_blank" rel="noopener" class="pixel-link">→ GitHub</a>
+                        <a href="https://www.linkedin.com/in/janeshnanda-k-s/" target="_blank" rel="noopener" class="pixel-link">→ LinkedIn</a>
+                        <a href="mailto:janeshnanda@gmail.com" class="pixel-link">→ Email</a>
                     </div>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Our Moment</h3>
-                        <span class="project-badge">Live</span>
-                    </div>
-                    <p class="project-subtitle">Women's Maternity Health Tracker</p>
-                    <p class="project-date">Mar 2026 – Present</p>
-                    <p class="project-description">Cross-platform application for maternal health monitoring with blood pressure, weight, lab results, and symptom tracking. Features preeclampsia risk-scoring engine and secure provider communication with Lehigh University.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React Native</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">AI Chatbot</span>
-                        <span class="tech-tag">Risk Engine</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Autonomous Drone Delivery</h3>
-                        <span class="project-badge">Featured</span>
-                    </div>
-                    <p class="project-subtitle">Last-Mile Autonomous Delivery System</p>
-                    <p class="project-date">May 2024 – Apr 2025</p>
-                    <p class="project-description">Engineered autonomous delivery drone with real-time vision-based object detection, distance estimation, and package tracking. Shortlisted for Rs 2 crore MSME Government of India investment.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">OpenCV</span>
-                        <span class="tech-tag">Embedded Systems</span>
-                        <span class="tech-tag">Computer Vision</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>MIRAI</h3>
-                        <span class="project-badge">Published</span>
-                    </div>
-                    <p class="project-subtitle">Deep Learning Breast Cancer Prediction</p>
-                    <p class="project-date">Jun 2025 – Jul 2025</p>
-                    <p class="project-description">Multi-class CNN trained on clinical breast imaging datasets for cancer detection. Research presented at National Conference on Machine Learning, KGiSL Institute of Technology.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">Keras</span>
-                        <span class="tech-tag">Medical Imaging</span>
-                        <span class="tech-tag">CNN</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Book-Kiosk System</h3>
-                        <span class="project-badge">Complete</span>
-                    </div>
-                    <p class="project-subtitle">Smart Library Self-Service Platform</p>
-                    <p class="project-date">Nov 2024 – Jan 2025</p>
-                    <p class="project-description">Full-stack library system with RFID tracking, real-time availability management, and automated book processing. Eliminated manual workflows entirely.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Flask</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">RFID</span>
-                        <span class="tech-tag">MySQL</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Traffic Sign Recognition</h3>
-                        <span class="project-badge">Complete</span>
-                    </div>
-                    <p class="project-subtitle">German Traffic Sign Recognition (GTSRB)</p>
-                    <p class="project-date">Feb 2025</p>
-                    <p class="project-description">43-class CNN for autonomous driving with transfer learning and robust augmentation pipeline. Optimized for real-world generalization and edge deployment.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Transfer Learning</span>
-                        <span class="tech-tag">Scikit-learn</span>
-                        <span class="tech-tag">Computer Vision</span>
+                <div class="about-avatar scroll-reveal">
+                    <div class="avatar-frame">
+                        <img src="avatar.png" alt="Pixel-art portrait of Janeshnanda K S" loading="lazy" width="280" height="280">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Tech Stack Section -->
-    <section id="tech" class="tech-stack">
+    <!-- ========== SKILLS STRIP ========== -->
+    <section class="section skills" id="skills">
         <div class="container">
-            <h2 class="section-title">Tech Stack</h2>
-            
-            <div class="tech-categories">
-                <div class="tech-category">
-                    <h3>Deep Learning & ML</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">PyTorch</span>
-                        <span class="tech-item">TensorFlow/Keras</span>
-                        <span class="tech-item">LLMs</span>
-                        <span class="tech-item">Transfer Learning</span>
-                        <span class="tech-item">CNN</span>
-                        <span class="tech-item">Neural Networks</span>
+            <h2 class="section-title scroll-reveal"><span class="title-accent">//</span> Skills</h2>
+            <div class="skills-strip scroll-reveal">
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">PyTorch</span>
+                <span class="skill-badge">TensorFlow/Keras</span>
+                <span class="skill-badge">Scikit-learn</span>
+                <span class="skill-badge">Deep Learning</span>
+                <span class="skill-badge">Pandas</span>
+                <span class="skill-badge">NumPy</span>
+                <span class="skill-badge">OpenCV</span>
+                <span class="skill-badge">LLMs / RAG</span>
+                <span class="skill-badge">Agentic AI</span>
+                <span class="skill-badge">NLP</span>
+                <span class="skill-badge">MCP Protocol</span>
+                <span class="skill-badge">FastAPI</span>
+                <span class="skill-badge">Node.js</span>
+                <span class="skill-badge">Express.js</span>
+                <span class="skill-badge">React Native</span>
+                <span class="skill-badge">MySQL</span>
+                <span class="skill-badge">Firebase</span>
+                <span class="skill-badge">Git / GitHub</span>
+                <span class="skill-badge">Docker</span>
+                <span class="skill-badge">Jupyter</span>
+                <span class="skill-badge">Google Colab</span>
+                <span class="skill-badge">Linux CLI</span>
+                <span class="skill-badge">Postman</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <h2 class="section-title scroll-reveal"><span class="title-accent">//</span> Experience</h2>
+
+            <div class="exp-table scroll-reveal">
+                <!-- Row 1: CareerPath AI -->
+                <div class="exp-row">
+                    <div class="exp-summary">
+                        <span class="exp-date">MAR 2026 – PRESENT</span>
+                        <span class="exp-company">CareerPath AI</span>
+                        <span class="exp-role">AI/ML Developer</span>
+                        <span class="exp-location">Coimbatore</span>
+                        <button class="exp-toggle" aria-label="Expand details" aria-expanded="false">+</button>
+                    </div>
+                    <div class="exp-details" aria-hidden="true">
+                        <p class="exp-tech">Python · LLM APIs · Vector Embeddings · FastAPI · Scikit-learn</p>
+                        <ul>
+                            <li>Built an AI platform that reads your skills, matches them against live job postings using semantic embeddings, and tells you exactly what role you should target.</li>
+                            <li>Similarity matching against real market data — not generic career advice.</li>
+                            <li>Auto-generates a personalized roadmap: milestones, resources, projects — everything needed to close the gap between where you are and where you need to be.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="tech-category">
-                    <h3>Computer Vision</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">OpenCV</span>
-                        <span class="tech-item">YOLO</span>
-                        <span class="tech-item">Real-time Detection</span>
-                        <span class="tech-item">Image Processing</span>
-                        <span class="tech-item">Object Tracking</span>
+                <!-- Row 2: Parser.ai -->
+                <div class="exp-row">
+                    <div class="exp-summary">
+                        <span class="exp-date">DEC 2025 – PRESENT</span>
+                        <span class="exp-company">Parser.ai</span>
+                        <span class="exp-role">RAG / LLM Engineer</span>
+                        <span class="exp-location">Coimbatore</span>
+                        <button class="exp-toggle" aria-label="Expand details" aria-expanded="false">+</button>
+                    </div>
+                    <div class="exp-details" aria-hidden="true">
+                        <p class="exp-tech">LangChain · Vector Embeddings · LLM APIs · FastAPI</p>
+                        <ul>
+                            <li>RAG pipeline that scrapes job listings across platforms and matches them to user skill profiles — powered by LangChain and vector embeddings.</li>
+                            <li>No keyword matching. Semantic understanding of what you can do vs. what the market wants.</li>
+                            <li>Results served via a FastAPI REST endpoint. Structured JSON. Production-ready.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="tech-category">
-                    <h3>Backend & Full-Stack</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">Python</span>
-                        <span class="tech-item">Flask</span>
-                        <span class="tech-item">FastAPI</span>
-                        <span class="tech-item">Node.js</span>
-                        <span class="tech-item">MySQL</span>
-                        <span class="tech-item">Firebase</span>
+                <!-- Row 3: MIRAI Research -->
+                <div class="exp-row">
+                    <div class="exp-summary">
+                        <span class="exp-date">JUN 2025 – JUL 2025</span>
+                        <span class="exp-company">KGiSL School of Innovation</span>
+                        <span class="exp-role">AI / Data Science Intern</span>
+                        <span class="exp-location">Coimbatore</span>
+                        <button class="exp-toggle" aria-label="Expand details" aria-expanded="false">+</button>
+                    </div>
+                    <div class="exp-details" aria-hidden="true">
+                        <p class="exp-tech">Project: MIRAI — Deep Learning Breast Cancer Prediction · Pandas · NumPy</p>
+                        <ul>
+                            <li>Trained a multi-class CNN on clinical breast imaging data. Preprocessing pipeline built with Pandas/NumPy. Dockerized for reproducibility.</li>
+                            <li>Research accepted and presented at the National Conference on Machine Learning — KGiSL Institute of Technology.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="tech-category">
-                    <h3>Frontend & Mobile</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">React</span>
-                        <span class="tech-item">React Native</span>
-                        <span class="tech-item">JavaScript</span>
-                        <span class="tech-item">HTML/CSS</span>
+                <!-- Row 4: Autonomous Drone -->
+                <div class="exp-row">
+                    <div class="exp-summary">
+                        <span class="exp-date">MAY 2024 – APR 2025</span>
+                        <span class="exp-company">KGISL School of Innovation</span>
+                        <span class="exp-role">CV / Embedded Engineer</span>
+                        <span class="exp-location">Coimbatore</span>
+                        <button class="exp-toggle" aria-label="Expand details" aria-expanded="false">+</button>
+                    </div>
+                    <div class="exp-details" aria-hidden="true">
+                        <p class="exp-tech">OpenCV · Computer Vision · Embedded Systems · Jetson Nano</p>
+                        <ul>
+                            <li>Engineered an autonomous delivery drone — YOLO-powered vision for real-time package tracking, object detection, and distance estimation. It flies. It delivers.</li>
+                            <li>Live-demoed to MSME evaluators. Shortlisted for ₹2 crore Government of India investment.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="tech-category">
-                    <h3>AI & RAG</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">LangChain</span>
-                        <span class="tech-item">Vector Embeddings</span>
-                        <span class="tech-item">RAG Systems</span>
-                        <span class="tech-item">Agentic AI</span>
-                        <span class="tech-item">NLP</span>
+                <!-- Row 5: Book-Kiosk -->
+                <div class="exp-row">
+                    <div class="exp-summary">
+                        <span class="exp-date">NOV 2024 – JAN 2025</span>
+                        <span class="exp-company">Book-Kiosk System</span>
+                        <span class="exp-role">Full-Stack Developer</span>
+                        <span class="exp-location">Coimbatore</span>
+                        <button class="exp-toggle" aria-label="Expand details" aria-expanded="false">+</button>
                     </div>
-                </div>
-
-                <div class="tech-category">
-                    <h3>Tools & Platforms</h3>
-                    <div class="tech-list">
-                        <span class="tech-item">Git/GitHub</span>
-                        <span class="tech-item">Jupyter</span>
-                        <span class="tech-item">Google Colab</span>
-                        <span class="tech-item">Linux CLI</span>
-                        <span class="tech-item">Docker</span>
-                        <span class="tech-item">Postman</span>
+                    <div class="exp-details" aria-hidden="true">
+                        <p class="exp-tech">Firebase · RFID · MySQL · FastAPI</p>
+                        <ul>
+                            <li>Full-stack library kiosk — RFID hardware tracking, FastAPI backend, Firebase real-time database. Walk in, scan, walk out.</li>
+                            <li>Zero manual workflows. Eliminated every single one of them.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Achievements Section -->
-    <section class="achievements">
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="section contact" id="contact">
         <div class="container">
-            <h2 class="section-title">Highlights & Learning</h2>
-            
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">🏆</div>
-                    <h3>MSME Investment</h3>
-                    <p>Autonomous drone project shortlisted for Rs 2 crore Government of India investment</p>
+            <h2 class="section-title scroll-reveal"><span class="title-accent">//</span> Contact</h2>
+            <div class="contact-grid scroll-reveal">
+                <div class="contact-text">
+                    <p>Got something worth building? I'm all ears. Drop a message — response time is <span class="highlight">O(1)</span>, not O(n).</p>
+                    <div class="contact-direct">
+                        <a href="mailto:janeshnanda@gmail.com" class="pixel-link">→ janeshnanda@gmail.com</a>
+                        <a href="tel:+916383525530" class="pixel-link">→ +91-6383525530</a>
+                        <a href="https://github.com/janeshnanda2005" target="_blank" rel="noopener" class="pixel-link">→ GitHub</a>
+                        <a href="https://www.linkedin.com/in/janeshnanda-k-s/" target="_blank" rel="noopener" class="pixel-link">→ LinkedIn</a>
+                    </div>
                 </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">💻</div>
-                    <h3>Competitive Programming</h3>
-                    <p>LeetCode 140+ | CodeChef Peak 1267</p>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">📜</div>
-                    <h3>Certifications</h3>
-                    <p>Oracle OCI AI, DeepLearning.AI TensorFlow, IBM ML, CS50 Python</p>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">🎓</div>
-                    <h3>Education</h3>
-                    <p>B.Tech in Computer Science & Business Systems - KGiSL Institute of Technology</p>
-                </div>
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <!-- Replace YOUR_FORM_ID with your Formspree endpoint, or swap to EmailJS -->
+                    <label for="email-input" class="sr-only">Your email</label>
+                    <input type="email" id="email-input" name="email" placeholder="YOUR EMAIL" required class="pixel-input">
+                    <label for="message-input" class="sr-only">Your message</label>
+                    <textarea id="message-input" name="message" rows="5" placeholder="YOUR MESSAGE" required class="pixel-input"></textarea>
+                    <button type="submit" class="btn-pixel btn-primary" id="contact-submit">LET'S TALK</button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Connect</h2>
-            <p class="contact-text">I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
-            
-            <div class="contact-methods">
-                <a href="mailto:janeshnanda@gmail.com" class="contact-method">
-                    <span class="contact-label">Email</span>
-                    <span class="contact-value">janeshnanda@gmail.com</span>
-                </a>
-                <a href="tel:+916383525530" class="contact-method">
-                    <span class="contact-label">Phone</span>
-                    <span class="contact-value">+91-6383525530</span>
-                </a>
-                <a href="https://github.com/janeshnanda2005" target="_blank" class="contact-method">
-                    <span class="contact-label">GitHub</span>
-                    <span class="contact-value">janeshnanda2005</span>
-                </a>
-                <a href="https://www.linkedin.com/in/janeshnanda-k-s/" target="_blank" class="contact-method">
-                    <span class="contact-label">LinkedIn</span>
-                    <span class="contact-value">janeshnanda-k-s</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Janeshnanda K S. All rights reserved.</p>
-        </div>
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <p>COPYLEFT 2026 &nbsp;|&nbsp; MADE WITH <span class="heart">❤</span> IN COIMBATORE</p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
